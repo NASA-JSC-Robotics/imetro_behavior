@@ -1,13 +1,23 @@
 <launch>
   <!-- Launch arguments -->
+  <arg name="namespace" default="" description="Namespace for the behavior tree executor and GUI." />
   <arg name="gui" default="true" description="Boolean flag to conditionally launch the behavior GUI for trajectory previews." />
+  <arg name="behavior_config" default="$(find-pkg-share imetro_behavior)/config/default_config.yaml" description="Path to the behavior tree executor configuration file." />
+  <arg name="use_sim_time" default="false" description="Boolean flag to use simulation time." />
 
-  <!-- The main behavior tree executor -->
-  <node pkg="imetro_behavior" exec="run_behavior.py" name="behavior_node" output="screen" />
+  <group>
+    <push_ros_namespace namespace="$(var namespace)" />
 
-  <!-- The trajectory preview GUI -->
-  <group if="$(var gui)">
-    <node pkg="imetro_behavior" exec="behavior_gui.py" name="behavior_gui" output="screen" />
+    <!-- The main behavior tree executor -->
+    <node pkg="imetro_behavior" exec="run_behavior.py" name="behavior_node" output="screen">
+      <param name="behavior_config" value="$(var behavior_config)" />
+      <param name="use_sim_time" value="$(var use_sim_time)" />
+    </node>
+
+    <!-- The trajectory preview GUI -->
+    <node if="$(var gui)" pkg="imetro_behavior" exec="behavior_gui.py" name="behavior_gui" output="screen">
+      <param name="use_sim_time" value="$(var use_sim_time)" />
+    </node>
   </group>
 
 </launch>
