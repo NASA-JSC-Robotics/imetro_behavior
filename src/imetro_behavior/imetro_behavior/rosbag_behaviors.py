@@ -122,6 +122,7 @@ class RecordRosbag(PortsMixin, Decorator):
                 self.logger.warning(f"Timed out waiting for recorder {self.recorder_name} to close the bag.")
             if timed_out or self.close_future.done():
                 self.logger.info("Stopped recording.")
+                self.recording = False
                 self.stop(self.decorated.status)
             yield self
             return
