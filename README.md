@@ -30,6 +30,18 @@ Or launch them both together!
 ros2 launch imetro_behavior run_behavior.launch.xml gui:=true
 ```
 
+The launch file also accepts these optional arguments:
+
+* `namespace`: Namespace for the executor and GUI, for example to run one executor per robot.
+* `behavior_config`: Path to your own behavior configuration file (imports and tree search paths).
+* `use_sim_time`: Whether to use simulation time.
+
+```bash
+ros2 launch imetro_behavior run_behavior.launch.xml namespace:=my_robot behavior_config:=/path/to/config.yaml use_sim_time:=true
+```
+
+When namespaced, the action server moves accordingly, for example to `/my_robot/execute_behavior`.
+
 One your behavior tree executor is up and running, you can send it an action goal.
 For example,
 
